@@ -1,6 +1,6 @@
 ---
 display_name: AI Assistants Suite
-description: Complete developer AI toolchain integrating Codex, Claude Code, Qwen Code, Antigravity CLI, and OpenCode
+description: Complete developer AI toolchain integrating Codex, Claude Code, Antigravity CLI, and OpenCode
 icon: ../../../../.icons/gemini.svg
 verified: false
 tags: [ai, assistant, coding, helper]
@@ -8,19 +8,20 @@ tags: [ai, assistant, coding, helper]
 
 # AI Assistants Suite
 
-A unified Coder module that provides an AI coding assistant suite (Codex, Claude Code, Qwen Code, Antigravity CLI, and OpenCode) with standardized configurations, model providers, and MCP servers. It automatically exposes user-facing `coder_parameter` toggles to enable each tool.
+A unified Coder module that provides an AI coding assistant suite (Codex, Claude Code, Antigravity CLI, and OpenCode) with standardized configurations, model providers, and MCP servers. It automatically exposes user-facing `coder_parameter` toggles to enable each tool.
+
+## Usage
 
 ```tf
 module "ai_assistants" {
   source  = "registry.coder.com/mayzyo/ai-assistants/coder"
-  version = "2.1.1"
+  version = "3.0.0"
 
   agent_id = coder_agent.main.id
   workdir  = local.workspace_dir
 
   anthropic_api_key  = var.anthropic_api_key
   anthropic_base_url = var.anthropic_base_url
-  bailian_api_key    = var.bailian_api_key
   github_pat         = var.github_pat
   exa_api_key        = var.exa_api_key
   context7_api_key   = var.context7_api_key
@@ -29,7 +30,7 @@ module "ai_assistants" {
 }
 ```
 
-Each assistant is opt-in through a `coder_parameter` toggle (`run_codex`, `run_claude_code`, `run_qwen_code`, `run_antigravity`, `run_opencode`), all defaulting to `false`, and exposes a slim-window `coder_app` launcher.
+Each assistant is opt-in through a `coder_parameter` toggle (`run_codex`, `run_claude_code`, `run_antigravity`, `run_opencode`), all defaulting to `false`, and exposes a slim-window `coder_app` launcher.
 
 ## Shared integrations (Exa, GitHub, Context7)
 
@@ -37,17 +38,12 @@ The suite defines the optional Exa search, GitHub, and [Context7](https://contex
 
 Enabled integrations are wired into the assistants that support MCP servers:
 
-- **Qwen Code** receives them as `mcpServers` entries in `settings.json`, referencing each credential with Qwen Code's `${VAR}` substitution.
 - **OpenCode** receives them as OpenCode V2 `mcp.servers` entries referencing each credential with `{env:...}` substitution, and `exa_api_key` also enables OpenCode's built-in Exa web search provider.
 
 Antigravity CLI is intentionally excluded because it performs search server-side. Codex and Claude Code are left unmodified by this suite.
 
 > [!NOTE]
-> The suite previously wired Tavily into Qwen Code through `tavily_api_key`. That variable has been replaced by `exa_api_key`; update your template variables when upgrading.
-
-## Qwen Code
-
-Qwen Code is configured with a local `local` model provider that points at the Open WebUI OpenAI-compatible endpoint (`openwebui_base_url`, default `http://open-webui.time-emoji-services/api`) and authenticates with `OPENWEBUI_API_KEY`. The remaining providers use Alibaba Dashscope through `BAILIAN_API_KEY`.
+> v3.0.0 removes Qwen Code entirely: the `mayzyo/qwen-code` and `mayzyo/qwen-code-tasks` modules are gone along with the `bailian_api_key` input and the `run_qwen_code` toggle. The former `tavily_api_key` was previously replaced by `exa_api_key`; update your template variables when upgrading.
 
 ## OpenCode
 

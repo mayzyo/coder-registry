@@ -33,12 +33,6 @@ variable "anthropic_base_url" {
   default     = "http://192.168.133.51:7821"
 }
 
-variable "bailian_api_key" {
-  description = "Alibaba BaiLian Provider key used for Qwen models."
-  type        = string
-  default     = ""
-  sensitive   = true
-}
 
 variable "github_pat" {
   description = "GitHub Personal Access Token used for the GitHub MCP integration."
@@ -69,7 +63,7 @@ variable "openwebui_api_key" {
 }
 
 variable "openwebui_base_url" {
-  description = "Open WebUI OpenAI-compatible base URL used for the local Qwen model."
+  description = "Open WebUI OpenAI-compatible base URL used by OpenCode for local models."
   type        = string
   default     = "http://open-webui.time-emoji-services/api"
 }
@@ -92,16 +86,6 @@ data "coder_parameter" "run_claude_code" {
   type         = "bool"
   mutable      = true
   description  = "Pre-install and run Claude Code?"
-  default      = false
-}
-
-data "coder_parameter" "run_qwen_code" {
-  name         = "run_qwen_code"
-  display_name = "Run Qwen Code"
-  icon         = "https://raw.githubusercontent.com/mayzyo/coder-registry/main/registry/mayzyo/.images/qwen-code.svg"
-  type         = "bool"
-  mutable      = true
-  description  = "Pre-install and run Qwen Code?"
   default      = false
 }
 
@@ -194,112 +178,6 @@ resource "coder_app" "claude" {
     #!/bin/bash
     set -e
     ${local.workdir_cmd}claude
-  EOT
-}
-
-# --- Qwen Code ---
-module "qwen_code" {
-  count    = data.coder_parameter.run_qwen_code.value ? data.coder_workspace.me.start_count : 0
-  source   = "git::https://github.com/mayzyo/coder-registry.git//registry/mayzyo/modules/qwen-code"
-  agent_id = var.agent_id
-  workdir  = var.workdir
-
-  qwen_settings = {
-    "$version" = 4
-    telemetry = {
-      enabled = false
-    }
-    privacy = {
-      usageStatisticsEnabled = false
-    }
-    env = {
-      OPENWEBUI_API_KEY = var.openwebui_api_key
-      BAILIAN_API_KEY   = var.bailian_api_key
-    }
-    modelProviders = {
-      openai = [
-        {
-          id      = "local"
-          name    = "Qwen 3.8 Flash Next"
-          baseUrl = var.openwebui_base_url
-          envKey  = "OPENWEBUI_API_KEY"
-        },
-        {
-          id      = "qwen3.7-max"
-          name    = "Qwen 3.7 Max"
-          baseUrl = "https://dashscope.aliyuncs.com/compatible-mode/v1"
-          envKey  = "BAILIAN_API_KEY"
-        },
-        {
-          id      = "qwen3.7-plus"
-          name    = "Qwen 3.7 Plus"
-          baseUrl = "https://dashscope.aliyuncs.com/compatible-mode/v1"
-          envKey  = "BAILIAN_API_KEY"
-        },
-        {
-          id      = "kimi-k2.6"
-          name    = "Kimi K2.6"
-          baseUrl = "https://dashscope.aliyuncs.com/compatible-mode/v1"
-          envKey  = "BAILIAN_API_KEY"
-        },
-        {
-          id      = "MiniMax-M2.5"
-          name    = "MiniMax M2.5"
-          baseUrl = "https://dashscope.aliyuncs.com/compatible-mode/v1"
-          envKey  = "BAILIAN_API_KEY"
-        },
-        {
-          id      = "deepseek-v4-pro"
-          name    = "Deepseek v4 Pro"
-          baseUrl = "https://dashscope.aliyuncs.com/compatible-mode/v1"
-          envKey  = "BAILIAN_API_KEY"
-        }
-      ]
-    }
-    security = {
-      auth = {
-        selectedType = "openai"
-      }
-    }
-    model = {
-      name = "local"
-    }
-    permissions = {
-      allow = [
-        "Edit",
-        "Write",
-        "Agent",
-        "Bash(which *)",
-        "Bash(find *)",
-        "Bash(rm *)",
-        "Bash(sed *)",
-        "Bash(grep *)",
-        "Bash(/test *)",
-        "Bash(cat *)",
-        "Bash(mkdir *)",
-      ]
-    }
-  }
-
-  # The Exa, GitHub, and Context7 MCP servers are merged into these settings by
-  # the qwen-code module from the credentials below.
-  exa_api_key            = var.exa_api_key
-  github_token           = var.github_pat
-  context7_api_key       = var.context7_api_key
-  create_integration_env = false
-}
-
-resource "coder_app" "qwen_code" {
-  count        = data.coder_parameter.run_qwen_code.value ? data.coder_workspace.me.start_count : 0
-  agent_id     = var.agent_id
-  slug         = "qwen"
-  display_name = "Qwen Code"
-  icon         = "https://raw.githubusercontent.com/mayzyo/coder-registry/main/registry/mayzyo/.images/qwen-code.svg"
-  open_in      = "slim-window"
-  command      = <<-EOT
-    #!/bin/bash
-    set -e
-    ${local.workdir_cmd}qwen
   EOT
 }
 

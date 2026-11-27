@@ -1,4 +1,10 @@
-mock_provider "coder" {}
+mock_provider "coder" {
+  mock_data "coder_parameter" {
+    defaults = {
+      value = "false"
+    }
+  }
+}
 
 run "plan_with_defaults" {
   command = plan
@@ -30,13 +36,6 @@ run "plan_with_defaults" {
   }
 
   override_data {
-    target = data.coder_parameter.run_qwen_code
-    values = {
-      value = false
-    }
-  }
-
-  override_data {
     target = data.coder_parameter.run_antigravity
     values = {
       value = false
@@ -53,6 +52,11 @@ run "plan_with_defaults" {
   assert {
     condition     = var.agent_id == "test-agent-id"
     error_message = "agent_id should match"
+  }
+
+  assert {
+    condition     = data.coder_parameter.run_codex.value == "false"
+    error_message = "run_codex should default to false"
   }
 
   assert {
@@ -90,13 +94,6 @@ run "plan_with_opencode" {
 
   override_data {
     target = data.coder_parameter.run_claude_code
-    values = {
-      value = false
-    }
-  }
-
-  override_data {
-    target = data.coder_parameter.run_qwen_code
     values = {
       value = false
     }
@@ -165,13 +162,6 @@ run "plan_with_integrations" {
   }
 
   override_data {
-    target = data.coder_parameter.run_qwen_code
-    values = {
-      value = true
-    }
-  }
-
-  override_data {
     target = data.coder_parameter.run_antigravity
     values = {
       value = false
@@ -191,8 +181,8 @@ run "plan_with_integrations" {
   }
 
   assert {
-    condition     = length(module.qwen_code) == 1 && length(module.opencode) == 1
-    error_message = "both MCP clients should be enabled to exercise shared integrations"
+    condition     = length(module.opencode) == 1
+    error_message = "the MCP client should be enabled to exercise shared integrations"
   }
 
   assert {
