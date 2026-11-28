@@ -131,7 +131,7 @@ module "ai_integrations" {
 module "codex" {
   count    = data.coder_parameter.run_codex.value ? data.coder_workspace.me.start_count : 0
   source   = "registry.coder.com/coder-labs/codex/coder"
-  version  = "5.3.2"
+  version  = "5.5.1"
   agent_id = var.agent_id
   workdir  = var.workdir
 }
@@ -144,7 +144,7 @@ resource "coder_app" "codex" {
   icon         = "/icon/openai.svg"
   open_in      = "slim-window"
   command      = <<-EOT
-    #!/bin/bash
+    #!/usr/bin/env bash
     set -e
     ${local.workdir_cmd}codex
   EOT
@@ -154,7 +154,7 @@ resource "coder_app" "codex" {
 module "claude_code" {
   count             = data.coder_parameter.run_claude_code.value ? data.coder_workspace.me.start_count : 0
   source            = "registry.coder.com/coder/claude-code/coder"
-  version           = "5.4.1"
+  version           = "5.5.2"
   agent_id          = var.agent_id
   workdir           = var.workdir
   anthropic_api_key = var.anthropic_api_key
@@ -175,7 +175,7 @@ resource "coder_app" "claude" {
   icon         = "/icon/claude.svg"
   open_in      = "slim-window"
   command      = <<-EOT
-    #!/bin/bash
+    #!/usr/bin/env bash
     set -e
     ${local.workdir_cmd}claude
   EOT
@@ -197,7 +197,7 @@ resource "coder_app" "antigravity" {
   icon         = "https://raw.githubusercontent.com/mayzyo/coder-registry/main/registry/mayzyo/.images/antigravity-cli.svg"
   open_in      = "slim-window"
   command      = <<-EOT
-    #!/bin/bash
+    #!/usr/bin/env bash
     set -e
     ${local.workdir_cmd}agy
   EOT
@@ -226,7 +226,7 @@ resource "coder_app" "opencode" {
   icon         = "https://raw.githubusercontent.com/mayzyo/coder-registry/main/registry/mayzyo/.images/opencode.svg"
   open_in      = "slim-window"
   command      = <<-EOT
-    #!/bin/bash
+    #!/usr/bin/env bash
     set -e
     export PATH="$HOME/.opencode/bin:$PATH"
     ${local.workdir_cmd}opencode

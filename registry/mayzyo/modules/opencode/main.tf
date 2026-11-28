@@ -140,7 +140,7 @@ locals {
             name  = "GLM 5.3"
             limit = { context = 1000000 }
           }
-          "deepseek-v4.1-flash" = {
+          "deepseek-v4.1-flash-1017" = {
             name  = "DeepSeek V4.1 Flash"
             limit = { context = 262144 }
           }
@@ -148,9 +148,9 @@ locals {
       }
     }
     agents = {
-      build   = { model = "openwebui/deepseek-v4.1-flash" }
+      build   = { model = "openwebui/deepseek-v4.1-flash-1017" }
       plan    = { model = "openwebui/glm-5.3" }
-      general = { model = "openwebui/deepseek-v4.1-flash", steps = 25 }
+      general = { model = "openwebui/deepseek-v4.1-flash-1017", steps = 25 }
       explore = { model = "openwebui/local" }
       title   = { model = "openwebui/local" }
       summary = { model = "openwebui/local" }
@@ -189,7 +189,7 @@ module "ai_integrations" {
 
 module "coder_utils" {
   source  = "registry.coder.com/coder/coder-utils/coder"
-  version = "0.0.1"
+  version = "0.0.3"
 
   agent_id            = var.agent_id
   module_directory    = local.module_directory

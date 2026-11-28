@@ -33,7 +33,7 @@ run "defaults" {
   }
 
   assert {
-    condition     = jsondecode(local.opencode_config_json).agents.build.model == "openwebui/deepseek-v4.1-flash"
+    condition     = jsondecode(local.opencode_config_json).agents.build.model == "openwebui/deepseek-v4.1-flash-1017"
     error_message = "generated config should map the build agent to the default model"
   }
 
@@ -53,7 +53,7 @@ run "defaults" {
   }
 
   assert {
-    condition     = jsondecode(local.opencode_config_json).providers.openwebui.models["glm-5.3"].limit.context == 1000000 && jsondecode(local.opencode_config_json).providers.openwebui.models["deepseek-v4.1-flash"].name == "DeepSeek V4.1 Flash"
+    condition     = jsondecode(local.opencode_config_json).providers.openwebui.models["glm-5.3"].limit.context == 1000000 && jsondecode(local.opencode_config_json).providers.openwebui.models["deepseek-v4.1-flash-1017"].name == "DeepSeek V4.1 Flash"
     error_message = "generated config should include model context limits and display names"
   }
 
