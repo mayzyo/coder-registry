@@ -8,7 +8,7 @@ tags: [agent, ai, antigravity, cli]
 
 # Antigravity CLI
 
-Install and configure [Antigravity CLI](https://antigravity.google/docs/cli-overview), Google's terminal-first interface for Antigravity agents, in your workspace. Starting Antigravity CLI is left to the caller, such as a terminal command, IDE launcher, custom `coder_app`, or a future task wrapper.
+Install and configure [Antigravity CLI](https://antigravity.google/docs/cli-overview), Google's terminal-first interface for Antigravity agents, in your workspace. Starting Antigravity CLI is left to the caller, such as a terminal command, IDE launcher, custom `coder_app`, or a future Coder Agents integration.
 
 ```tf
 module "antigravity-cli" {

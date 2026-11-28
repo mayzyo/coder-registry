@@ -108,30 +108,6 @@ locals {
       }
     } : {},
   )
-
-  # Qwen Code (Gemini-based) mcpServers entries. Qwen Code expands $VAR/${VAR}
-  # in settings strings from the process environment, so secrets stay on disk
-  # only as environment variable references.
-  qwen_servers = merge(
-    local.enabled.exa ? {
-      exa = {
-        httpUrl = local.urls.exa
-        headers = { "x-api-key" = "$${EXA_API_KEY}" }
-      }
-    } : {},
-    local.enabled.github ? {
-      github = {
-        httpUrl = local.urls.github
-        headers = { Authorization = "Bearer $${GITHUB_PERSONAL_ACCESS_TOKEN}" }
-      }
-    } : {},
-    local.enabled.context7 ? {
-      context7 = {
-        httpUrl = local.urls.context7
-        headers = { Authorization = "Bearer $${CONTEXT7_API_KEY}" }
-      }
-    } : {},
-  )
 }
 
 output "integrations" {
@@ -151,9 +127,4 @@ output "enabled" {
 output "opencode_mcp" {
   description = "Enabled integrations as OpenCode V2 mcp.servers entries. Secrets use {env:...} substitution."
   value       = local.opencode_servers
-}
-
-output "qwen_mcp" {
-  description = "Enabled integrations as Qwen Code mcpServers entries. Secrets use $VAR substitution."
-  value       = local.qwen_servers
 }

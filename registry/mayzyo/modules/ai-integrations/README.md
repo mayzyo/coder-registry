@@ -13,7 +13,7 @@ Defines the optional AI integrations shared by the mayzyo AI assistant modules: 
 ```tf
 module "ai_integrations" {
   source  = "registry.coder.com/mayzyo/ai-integrations/coder"
-  version = "0.1.0"
+  version = "0.2.0"
 
   agent_id         = coder_agent.main.id
   exa_api_key      = var.exa_api_key
@@ -26,7 +26,7 @@ Pass only the credentials you want to enable; an empty or omitted credential dis
 
 ## Rendered formats
 
-Consuming modules receive OpenCode V2 `mcp.servers` entries or Qwen Code `mcpServers` entries. Credentials use OpenCode's `{env:...}` substitution or Qwen Code's `$VAR`/`${VAR}` substitution, so no credentials are written to either config file.
+Consuming modules receive OpenCode V2 `mcp.servers` entries. Credentials use OpenCode's `{env:...}` substitution, so no credentials are written to the config file.
 
 > [!NOTE]
-> This module is used internally by `mayzyo/opencode`, `mayzyo/qwen-code`, and `mayzyo/qwen-code-tasks`. When one of those modules is used inside the `mayzyo/ai-assistants` umbrella, the umbrella creates the environment variables once and passes `create_integration_env = false` to the wrapped assistant modules to avoid duplicates. The `mayzyo/antigravity-cli` module is intentionally excluded because Antigravity performs search server-side.
+> This module is used internally by `mayzyo/opencode`. When that module is used inside the `mayzyo/ai-assistants` umbrella, the umbrella creates the environment variables once and passes `create_integration_env = false` to the wrapped assistant module to avoid duplicates. The `mayzyo/antigravity-cli` module is intentionally excluded because Antigravity performs search server-side.

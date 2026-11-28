@@ -18,11 +18,6 @@ run "defaults" {
   }
 
   assert {
-    condition     = length(output.qwen_mcp) == 0
-    error_message = "qwen mcp servers should be empty without credentials"
-  }
-
-  assert {
     condition     = length(resource.coder_env.exa_api_key) == 0
     error_message = "exa env var should be omitted without a credential"
   }
@@ -59,11 +54,6 @@ run "exa_enabled" {
   assert {
     condition     = output.opencode_mcp.exa.headers["x-api-key"] == "{env:EXA_API_KEY}"
     error_message = "opencode exa server should reference the env var instead of the secret"
-  }
-
-  assert {
-    condition     = output.qwen_mcp.exa.headers["x-api-key"] == "$${EXA_API_KEY}"
-    error_message = "qwen exa server should reference the env var instead of the secret"
   }
 
   assert {
